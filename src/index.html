@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="output.css" />
+    <title>Document</title>
+  </head>
+  <body class="bg-pink-300">
+    <div class="w-120 h-140 mx-auto mt-30 border-4 border-gray-300 rounded-3xl bg-black">
+      <input type="text" id="display" class="w-100 h-30 border-4 border-black rounded-xl ml-9 mt-5 bg-white text-end"readonly>
+      <!-- <h1 class="w-100 h-30 border-4 border-black rounded-xl mx-auto mt-5 bg-white"></h1> -->
+      <div class="grid grid-cols-4 grid-rows-5 gap-5 mt-5 p-5 text-white">
+        <button onclick="appendToDisplay('7')" class="border-2 border-black rounded-3xl bg-blue-800 h-12 w-25 hover:bg-blue-600">7</button>
+        <button onclick="appendToDisplay('8')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">8</button>
+        <button onclick="appendToDisplay('9')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">9</button>
+        <button onclick="appendToDisplay('/')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">/</button>
+        <button onclick="appendToDisplay('4')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">4</button>
+        <button onclick="appendToDisplay('5')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">5</button>
+        <button onclick="appendToDisplay('6')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">6</button>
+        <button onclick="appendToDisplay('*')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">x</button>
+        <button onclick="appendToDisplay('1')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">1</button>
+        <button onclick="appendToDisplay('2')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">2</button>
+        <button onclick="appendToDisplay('3')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">3</button>
+        <button onclick="appendToDisplay('-')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">-</button>
+        <button onclick="appendToDisplay('0')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">0</button>
+        <button onclick="appendToDisplay('.')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">.</button>
+        <button onclick="calculate()" class="border-2 border-black rounded-3xl bg-blue-300 hover:bg-blue-600">=</button>
+        <button onclick="appendToDisplay('+')" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600">+</button>
+        <button onclick="clearInput()" class="border-2 border-black rounded-3xl bg-blue-800 hover:bg-blue-600 col-start-1 col-end-5">clear</button>
+      </div>
+    </div>
+    <script>
+      const display = document.getElementById("display");
+      function appendToDisplay(input) {
+      display.value += input;
+      }
+      function clearInput() {
+      display.value = "";
+      }
+      function calculate() {
+      display.value = eval(display.value);
+      }
+      function calculate() {
+        try {
+          display.value = eval(display.value);
+        } catch (error) {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
